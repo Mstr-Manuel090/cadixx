@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadixx Express - Logistics Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+      /* Fade-in animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .fade-in-up {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+
+      .fade-in-left {
+        opacity: 0;
+        animation: fadeInLeft 0.8s ease-out forwards;
+      }
+
+      .fade-in-right {
+        opacity: 0;
+        animation: fadeInRight 0.8s ease-out forwards;
+      }
+
+      .fade-in {
+        opacity: 0;
+        animation: fadeIn 0.8s ease-out forwards;
+      }
+
+      /* Staggered animation delays */
+      .delay-100 { animation-delay: 0.1s; }
+      .delay-200 { animation-delay: 0.2s; }
+      .delay-300 { animation-delay: 0.3s; }
+      .delay-400 { animation-delay: 0.4s; }
+      .delay-500 { animation-delay: 0.5s; }
+      .delay-600 { animation-delay: 0.6s; }
+      .delay-700 { animation-delay: 0.7s; }
+      .delay-800 { animation-delay: 0.8s; }
+      .delay-900 { animation-delay: 0.9s; }
+      .delay-1000 { animation-delay: 1s; }
+
+      /* Scroll reveal elements */
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      }
+
+      .scroll-reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+</head>
+
+</head>
+<body class="font-roboto">
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full transform transition-all duration-300 scale-95 opacity-0" id="loginContent">
+      <div class="p-8">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-3xl font-bold text-gray-800">Welcome Back</h2>
+          <button id="closeLogin" class="text-gray-400 hover:text-gray-600 text-2xl">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <p class="text-gray-600 mb-6">Log in to track your shipments and manage orders</p>
+        
+        <div id="loginError" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          <span id="loginErrorMsg"></span>
+        </div>
+        
+        <form id="loginForm" class="space-y-4">
+          <div class="fade-in-up delay-100">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+            <div class="relative">
+              <i class="bi bi-envelope absolute left-3 top-3.5 text-gray-400"></i>
+              <input type="email" id="loginEmail" required placeholder="you@example.com" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+            </div>
+          </div>
+          
+          <div class="fade-in-up delay-200">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+            <div class="relative">
+              <i class="bi bi-lock absolute left-3 top-3.5 text-gray-400"></i>
+              <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+            </div>
+          </div>
+          
+          <div class="flex items-center justify-between fade-in-up delay-300">
+            <label class="flex items-center">
+              <input type="checkbox" class="rounded text-blue-950 focus:ring-blue-500">
+              <span class="ml-2 text-sm text-gray-600">Remember me</span>
+            </label>
+            <a href="#" class="text-sm text-blue-950 hover:underline">Forgot password?</a>
+          </div>
+          
+          <button type="submit" class="w-full bg-blue-950 text-white py-3 rounded-lg font-semibold hover:bg-blue-900 transition transform hover:scale-105 fade-in-up delay-400">
+            Log In
+          </button>
+        </form>
+        
+        <div class="mt-6 text-center fade-in-up delay-500">
+          <p class="text-gray-600">Don't have an account? 
+            <button id="switchToSignup" class="text-blue-950 font-semibold hover:underline">Sign up</button>
+          </p>
+        </div>
+        
+        <div class="mt-6 fade-in-up delay-600">
+          <div class="relative">
+            <div class="absolute inset-0 flex items-center">
+              <div class="w-full border-t border-gray-300"></div>
+            </div>
+            <div class="relative flex justify-center text-sm">
+              <span class="px-2 bg-white text-gray-500">Or continue with</span>
+            </div>
+          </div>
+          
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <button class="flex items-center justify-center gap-2 py-2 px-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+              <i class="bi bi-google"></i>
+              <span>Google</span>
+            </button>
+            <button class="flex items-center justify-center gap-2 py-2 px-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+              <i class="bi bi-facebook"></i>
+              <span>Facebook</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign Up Modal -->
+  <div id="signupModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full transform transition-all duration-300 scale-95 opacity-0" id="signupContent">
+      <div class="p-8">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-3xl font-bold text-gray-800">Create Account</h2>
+          <button id="closeSignup" class="text-gray-400 hover:text-gray-600 text-2xl">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <p class="text-gray-600 mb-6">Join Cadixx Express for seamless logistics</p>
+        
+        <div id="signupError" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          <span id="signupErrorMsg"></span>
+        </div>
+        
+        <form id="signupForm" class="space-y-4">
+          <div class="fade-in-up delay-100">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+            <div class="relative">
+              <i class="bi bi-person absolute left-3 top-3.5 text-gray-400"></i>
+              <input type="text" id="signupName" required placeholder="John Doe" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+            </div>
+          </div>
+          
+          <div class="fade-in-up delay-200">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+            <div class="relative">
+              <i class="bi bi-envelope absolute left-3 top-3.5 text-gray-400"></i>
+              <input type="email" id="signupEmail" required placeholder="you@example.com" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+            </div>
+          </div>
+          
+          <div class="fade-in-up delay-300">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+            <div class="relative">
+              <i class="bi bi-telephone absolute left-3 top-3.5 text-gray-400"></i>
+              <input type="tel" id="signupPhone" required placeholder="+234 800 000 0000" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+            </div>
+          </div>
+          
+          <div class="fade-in-up delay-400">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+            <div class="relative">
+              <i class="bi bi-lock absolute left-3 top-3.5 text-gray-400"></i>
+              <input type="password" id="signupPassword" required placeholder="••••••••" minlength="6" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+            </div>
+            <p class="text-xs text-gray-500 mt-1">Password must be at least 6 characters</p>
+          </div>
+          
+          <div class="fade-in-up delay-500">
+            <label class="flex items-start">
+              <input type="checkbox" id="signupTerms" required class="rounded text-blue-950 focus:ring-blue-500 mt-1">
+              <span class="ml-2 text-sm text-gray-600">I agree to the <a href="#" class="text-blue-950 hover:underline">Terms of Service</a> and <a href="#" class="text-blue-950 hover:underline">Privacy Policy</a></span>
+            </label>
+          </div>
+          
+          <button type="submit" class="w-full bg-blue-950 text-white py-3 rounded-lg font-semibold hover:bg-blue-900 transition transform hover:scale-105 fade-in-up delay-600">
+            Create Account
+          </button>
+        </form>
+        
+        <div class="mt-6 text-center fade-in-up delay-700">
+          <p class="text-gray-600">Already have an account? 
+            <button id="switchToLogin" class="text-blue-950 font-semibold hover:underline">Log in</button>
+          </p>
+        </div>
+        
+        <div class="mt-6 fade-in-up delay-800">
+          <div class="relative">
+            <div class="absolute inset-0 flex items-center">
+              <div class="w-full border-t border-gray-300"></div>
+            </div>
+            <div class="relative flex justify-center text-sm">
+              <span class="px-2 bg-white text-gray-500">Or sign up with</span>
+            </div>
+          </div>
+          
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <button class="flex items-center justify-center gap-2 py-2 px-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+              <i class="bi bi-google"></i>
+              <span>Google</span>
+            </button>
+            <button class="flex items-center justify-center gap-2 py-2 px-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+              <i class="bi bi-facebook"></i>
+              <span>Facebook</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full transform transition-all duration-300 scale-95 opacity-0" id="successContent">
+      <div class="p-8 text-center">
+        <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4">
+          <i class="bi bi-check-lg text-green-600 text-3xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-800 mb-2" id="successTitle">Success!</h2>
+        <p class="text-gray-600 mb-6" id="successMessage"></p>
+        <button id="closeSuccess" class="bg-blue-950 text-white py-2 px-6 rounded-lg font-semibold hover:bg-blue-900 transition">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="top-0 z-10 sticky bg-amber-50 ">
+    <nav class="rounded-lg p-4 md:p-6 hover:shadow-gray-400 shadow-lg bg-white text-gray-900 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0 md:px-5 md:py-2.5 fade-in">
+      <!-- Logo -->
+      <div class="flex justify-center items-center h-30 w-40 md:w-52 fade-in-left delay-100">
+        <img
+          src="./images/logo.jpg"
+          alt="Cadixx Express Logo"
+        />
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden absolute right-4 top-6 text-2xl fade-in-right delay-200">
+        <i class="bi bi-list"></i>
+      </button>
+      
+      <!-- Navigation Links -->
+      <div id="navLinks" class="hidden md:flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4 items-center w-full md:w-auto">
+        <a href="#Home" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-200 tracking-widest">
+          <i class="bi bi-house-door"></i> Home</a>
+        <a href="#Services" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-300 tracking-widest">
+          <i class="bi bi-truck"></i> Services</a>
+        <a href="" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-400 tracking-widest">
+          <i class="bi bi-journal-text"></i> Book & Quote</a>
+        <a href="#Track" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-500 tracking-widest">
+          <i class="bi bi-envelope-check"></i> Track & Quote</a>
+      </div>
+      
+      <!-- CTA Button -->
+      <div class="w-full md:w-auto fade-in-right delay-600 flex gap-2">
+        <button id="loginBtn" class="bg-white border-2 border-blue-950 text-blue-950 rounded-lg py-2 px-4 w-full md:w-auto hover:bg-blue-50 transition">Login</button>
+        <button id="signupBtn" class="bg-blue-950 rounded-lg py-2 px-4 text-white w-full md:w-auto hover:bg-blue-900 transition">Sign Up</button>
+      </div>
+    </nav>
+  </header>
+
+  <body>
+    <!-- Hero Section -->
+    <div class="px-4 md:px-10 lg:px-20 py-20">
+      <h1 class="font-bold text-2xl md:text-3xl lg:text-4xl text-center pt-8 md:pt-16 fade-in-up delay-200">
+        Comprehensive Logistics Solutions
+      </h1>
+      <p class="text-center px-4 md:px-10 lg:px-20 py-4 text-sm md:text-base fade-in-up delay-400">
+        From air to land and every mile in between, Cadixx Express delivers
+        reliability and efficiency to power your supply chain. Our global
+        network and cutting-edge technology ensure your shipments arrive on
+        time, every time. Explore our range of services designed to meet your
+        unique logistics needs.
+      </p>
+    </div>
+
+    <!-- All Services Button -->
+    <div class="bg-gray-100 flex justify-center items-center mt-6 md:mt-10 py-8 md:py-10 fade-in-up delay-600">
+      <button class="font-semibold text-lg md:text-2xl bg-blue-950 rounded-3xl py-2 px-6 md:px-8 text-white hover:bg-blue-900 transition transform hover:scale-105">
+        All Services
+      </button>
+    </div>
+
+    <!-- Core Services Section -->
+    <h2 class="font-bold text-xl md:text-2xl text-center mt-6 md:mt-10 px-4 scroll-reveal">
+      Our Core Logistics Services
+    </h2>
+
+    <section>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 px-4 md:px-10 lg:px-20 py-6 md:py-10">
+        
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-blue-100 p-2 rounded-lg">
+              <i class="bi bi-airplane text-blue-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Air Freight</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Fast and reliable air freight solutions for urgent shipments worldwide.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-green-100 p-2 rounded-lg">
+              <i class="bi bi-truck text-green-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Road Transport</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Efficient road transport solutions for domestic and cross-border deliveries.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-orange-100 p-2 rounded-lg">
+              <i class="bi bi-box-seam text-orange-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Warehousing</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Secure and scalable warehousing options to manage your inventory effectively.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-purple-100 p-2 rounded-lg">
+              <i class="bi bi-file-earmark-text text-purple-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Customs Brokerage</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Expert customs brokerage services to ensure smooth clearance of your goods.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-red-100 p-2 rounded-lg">
+              <i class="bi bi-diagram-3 text-red-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Supply Chain Management</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Comprehensive supply chain solutions to optimize your logistics operations.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-yellow-100 p-2 rounded-lg">
+              <i class="bi bi-cart-check text-yellow-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Promotion of FMCG goods</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Enabling upcoming FMCG manufacturers gain a spot in the consumer market.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="bg-gray-100 py-8 md:py-10">
+      <h2 class="font-bold text-xl md:text-2xl text-center mb-6 md:mb-8 px-4 scroll-reveal">
+        Why Choose Cadixx Express?
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 px-4 md:px-10 lg:px-20">
+        
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-blue-100 p-2 rounded-lg">
+              <i class="bi bi-globe text-blue-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Global Reach</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Extensive network covering major trade routes worldwide ensuring your cargo reaches any destination.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-purple-100 p-2 rounded-lg">
+              <i class="bi bi-cpu text-purple-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Advanced Technology</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            State-of-the-art tracking and management systems providing real-time visibility of your shipments.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-green-100 p-2 rounded-lg">
+              <i class="bi bi-people text-green-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Customer-Centric Approach</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Dedicated support team focused on delivering personalized logistics solutions.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-green-100 p-2 rounded-lg">
+              <i class="bi bi-tree text-green-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Sustainability Commitment</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Implementing eco-friendly practices to minimize our environmental impact.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition transform hover:-translate-y-2 scroll-reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-orange-100 p-2 rounded-lg">
+              <i class="bi bi-cash-coin text-orange-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Competitive Pricing</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Offering cost-effective logistics solutions without compromising on quality.
+          </p>
+        </div>
+        <div>
+            <h3></h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="px-4 md:px-10 lg:px-20 my-8 md:my-10">
+      <div class="bg-blue-950 text-white rounded-lg p-6 md:p-10 hover:shadow-gray-300 shadow-lg scroll-reveal">
+        <h2 class="font-bold text-xl md:text-2xl text-center mt-4 md:mt-6 mb-4">
+          Ready to Ship with Confidence?
+        </h2>
+        <p class="text-center px-4 md:px-20 lg:px-40 py-4 text-sm md:text-base">
+          Get instant quotes and book your shipments online with Cadixx Express.
+          Experience seamless logistics solutions tailored to your needs.
+        </p>
+        <div class="flex justify-center items-center mb-6 md:mb-10">
+          <button class="bg-white text-blue-600 rounded-3xl py-2 px-6 md:px-8 font-semibold text-lg md:text-xl hover:bg-gray-100 transition transform hover:scale-105">
+            Get a Quote Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-12 scroll-reveal">
+      <div class="px-4 md:px-10 lg:px-20 py-10 md:py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          
+          <!-- Company Info -->
+          <div class="scroll-reveal">
+            <h3 class="font-bold text-lg mb-4">Cadixx Express</h3>
+            <p class="text-gray-400 text-sm mb-4">
+              Your trusted partner in global logistics solutions. Delivering excellence across air, land, and sea.
+            </p>
+            <div class="flex gap-4">
+              <a href="#" class="text-gray-400 hover:text-white transition transform hover:scale-110">
+                <i class="bi bi-facebook text-2xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition transform hover:scale-110">
+                <i class="bi bi-twitter text-2xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition transform hover:scale-110">
+                <i class="bi bi-linkedin text-2xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition transform hover:scale-110">
+                <i class="bi bi-instagram text-2xl"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="scroll-reveal">
+            <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+            <ul class="space-y-2 text-gray-400 text-sm">
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> About Us</a></li>
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Our Services</a></li>
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Tracking</a></li>
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Get Quote</a></li>
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Careers</a></li>
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div class="scroll-reveal">
+            <h3 class="font-bold text-lg mb-4">Our Services</h3>
+            <ul class="space-y-2 text-gray-400 text-sm">
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Air Freight</a></li>
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Road Transport</a></li>
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Warehousing</a></li>
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Customs Brokerage</a></li>
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Supply Chain</a></li>
+              <li><a href="#" class="hover:text-white transition hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> FMCG Promotion</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="scroll-reveal">
+            <h3 class="font-bold text-lg mb-4">Contact Us</h3>
+            <ul class="space-y-3 text-gray-400 text-sm">
+              <!-- <li class="flex items-start gap-2">
+                <i class="bi bi-geo-alt text-lg"></i>
+                <span>123 Logistics Avenue, Lagos, Nigeria</span>
+              </li> -->
+              <li class="flex items-center gap-2">
+                <i class="bi bi-telephone text-lg"></i>
+                <span>+234 812 905 9456</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="bi bi-envelope text-lg"></i>
+                <span>CADIXXEXPRESS@gmail.com</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="bi bi-clock text-lg"></i>
+                <span>Mon - Fri: 8:00 AM - 6:00 PM</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="border-t border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+          <p>&copy; 2025 Cadixx Express. All rights reserved.</p>
+          <div class="flex gap-6">
+            <a href="#" class="hover:text-white transition">Privacy Policy</a>
+            <a href="#" class="hover:text-white transition">Terms of Service</a>
+            <a href="#" class="hover:text-white transition">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menuBtn');
+      const navLinks = document.getElementById('navLinks');
+      
+      menuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('hidden');
+        navLinks.classList.toggle('flex');
+      });
+
+      // Scroll reveal animation
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+
+      // Observe all scroll-reveal elements
+      document.querySelectorAll('.scroll-reveal').forEach(el => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>

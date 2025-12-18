@@ -1,0 +1,14 @@
+﻿# Node
+node_modules/
+# Env
+.env
+# OS
+.DS_Store
+# Editor
+.vscode/
+# Build
+dist/
+build/
+# Logs
+npm-debug.log
+*.log

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Track and Contact</title>
+    
+    <style>
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      
+      @keyframes iconPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+      }
+      
+      .fade-in {
+        animation: fadeIn 0.6s ease-out;
+      }
+      
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+        opacity: 0;
+      }
+      
+      .fade-in-down {
+        animation: fadeInDown 0.6s ease-out forwards;
+        opacity: 0;
+      }
+      
+      .fade-in-left {
+        animation: fadeInLeft 0.6s ease-out forwards;
+        opacity: 0;
+      }
+      
+      .fade-in-right {
+        animation: fadeInRight 0.6s ease-out forwards;
+        opacity: 0;
+      }
+      
+      .slide-in {
+        animation: slideIn 0.8s ease-out forwards;
+        opacity: 0;
+      }
+      
+      .delay-100 { animation-delay: 0.1s; }
+      .delay-200 { animation-delay: 0.2s; }
+      .delay-300 { animation-delay: 0.3s; }
+      .delay-400 { animation-delay: 0.4s; }
+      .delay-500 { animation-delay: 0.5s; }
+      .delay-600 { animation-delay: 0.6s; }
+      .delay-700 { animation-delay: 0.7s; }
+      .delay-800 { animation-delay: 0.8s; }
+      
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+      }
+      
+      .scroll-reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      .icon-pulse:hover i {
+        animation: iconPulse 0.6s ease-in-out;
+      }
+      
+      details summary::-webkit-details-marker {
+        display: none;
+      }
+      
+      details[open] {
+        animation: fadeInDown 0.3s ease-out;
+      }
+      
+      input:focus, textarea:focus {
+        transform: scale(1.02);
+        transition: transform 0.2s ease;
+      }
+      
+      button:active {
+        transform: scale(0.95);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    
+    <!-- header -->
+    <header class="top-0 z-10 sticky bg-amber-50">
+      <nav class="rounded-lg p-4 md:p-6 hover:shadow-gray-400 w-full shadow-lg bg-white text-gray-900 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0 md-px-4 md:py-2.5 fade-in">
+        <!-- Logo -->
+        <div class="flex justify-center items-center h-10 w-40 md:w-52 fade-in-left delay-100">
+          <img
+            src="./images/logo.jpg"
+            alt="Cadixx Express Logo"
+          />
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="md:hidden absolute right-4 top-6 text-2xl fade-in-right delay-200 hover:scale-110 transition-transform">
+          <i class="bi bi-list"></i>
+        </button>
+        
+        <!-- Navigation Links -->
+        <div id="navLinks" class="hidden md:flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4 items-center w-full md:w-auto">
+          <a href="./index.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-200 tracking-widest transition-all duration-300">
+            <i class="bi bi-house-door"></i> Home</a>
+          <a href="./logistics.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-300 tracking-widest transition-all duration-300">
+            <i class="bi bi-truck"></i> Services</a>
+          <a href="./book.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-400 tracking-widest transition-all duration-300">
+            <i class="bi bi-journal-text"></i> Book & Quote</a>
+          <a href="./quote.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-500 tracking-widest transition-all duration-300">
+            <i class="bi bi-envelope-check"></i> Track & Quote</a>
+        </div>
+        
+        <!-- CTA Button -->
+        <div class="w-full md:w-auto fade-in-right delay-600 flex gap-2">
+          <button id="loginBtn" class="bg-white border-2 border-blue-950 text-blue-950 rounded-lg py-2 px-4 w-full md:w-auto hover:bg-blue-50 transition-all duration-300 hover:scale-105">Login</button>
+          <button id="signupBtn" class="bg-blue-950 rounded-lg py-2 px-4 text-white w-full md:w-auto hover:bg-blue-900 transition-all duration-300 hover:scale-105">Sign Up</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- main section -->
+    <main>
+      <!-- Shipment Status Banner -->
+      <section class="flex justify-center px-4 text-center">
+        <div class="bg-white my-10 sm:my-16 md:my-20 w-full sm:w-[90%] md:w-[70%] lg:w-[60%] h-auto md:h-36 shadow-lg hover:shadow-xl transition-all duration-300 py-6 px-4 md:px-6 rounded-lg scroll-reveal">
+          <p class="text-lg sm:text-xl md:text-2xl font-bold mb-4 md:mb-6 md:text-left flex items-center gap-2">
+            <i class="bi bi-info-circle text-blue-950"></i>
+            Shipment Status
+          </p>
+          <p class="text-sm sm:text-base md:text-base text-gray-700">
+            An OTP has been sent to your registered mobile number.
+            Please enter the OTP to verify your identity and access your shipment details.
+          </p>
+        </div>
+      </section>
+
+      <!-- Get in touch -->
+      <section class="flex-col justify-center items-center px-4 sm:px-6">
+        <section class="scroll-reveal">
+          <div class="text-center">
+            <h1 class="text-2xl sm:text-3xl font-bold py-4">
+              Get in Touch
+            </h1>
+            <p class="text-sm sm:text-base max-w-2xl mx-auto text-gray-600">
+              Have questions or need assistance? Fill out the form below, and
+              our team will get back to you promptly.
+            </p>
+          </div>
+        </section>
+
+        <div class="flex justify-center">
+          <section class="border-none bg-white w-full sm:w-[90%] md:w-[60%] lg:w-[30%] h-auto my-10 text-center px-6 sm:px-10 py-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 scroll-reveal">
+            <p class="font-semibold py-4 text-lg flex items-center justify-center gap-2">
+              <i class="bi bi-envelope-paper text-blue-950"></i>
+              Send Us a Message
+            </p>
+
+            <!-- Name & Email -->
+            <div class="flex flex-col sm:flex-row gap-4 text-start py-4">
+              <div class="w-full scroll-reveal">
+                <label for="name" class="font-medium text-sm">Full Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="John Doe"
+                  class="border rounded-md w-full px-3 py-2 mt-1 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+                />
+              </div>
+
+              <div class="w-full scroll-reveal">
+                <label for="email" class="font-medium text-sm">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="john.doe@example.com"
+                  class="border rounded-md w-full px-3 py-2 mt-1 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Subject -->
+            <div class="flex flex-col text-start py-4 scroll-reveal">
+              <label for="subject" class="font-medium text-sm">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                placeholder="Inquiry about a shipment"
+                class="border rounded-md w-full px-3 py-2 mt-1 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+              />
+            </div>
+
+            <!-- Message -->
+            <div class="flex flex-col scroll-reveal">
+              <label for="message" class="text-start font-medium text-sm">Your message</label>
+              <textarea
+                name="message"
+                id="message"
+                rows="6"
+                placeholder="Please describe your inquiry in detail..."
+                class="border rounded-md w-full px-3 py-2 mt-1 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <!-- Button -->
+            <div class="my-6 scroll-reveal">
+              <button class="w-full bg-blue-950 text-white font-semibold h-10 py-2 rounded-md transition-all duration-300 hover:bg-blue-900 hover:shadow-lg hover:scale-105 active:scale-95">
+                Submit message <i class="bi bi-send ml-2"></i>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Customer Support -->
+      <section class="my-20 border-none bg-white py-8 sm:py-12 h-auto px-4 sm:px-6 scroll-reveal">
+        <div class="text-center max-w-3xl mx-auto scroll-reveal">
+          <p class="font-bold text-2xl sm:text-3xl">
+            Customer Support
+          </p>
+          <p class="text-sm sm:text-base mt-2 text-gray-600">
+            Our dedicated support team is here to help you. Reach out to us
+            through your preferred method.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-[10%] text-center mt-10">
+          <div class="max-w-xs scroll-reveal icon-pulse hover:transform hover:-translate-y-2 transition-all duration-300 p-6 rounded-lg hover:bg-gray-50">
+            <p class="text-4xl mb-3">
+              <i class="bi bi-telephone text-blue-950"></i>
+            </p>
+            <p class="font-semibold pb-2 text-lg">Call Us</p>
+            <p class="text-sm sm:text-base">+1 (800) 123-4567</p>
+          </div>
+
+          <div class="max-w-xs scroll-reveal icon-pulse hover:transform hover:-translate-y-2 transition-all duration-300 p-6 rounded-lg hover:bg-gray-50">
+            <p class="text-4xl mb-3">
+              <i class="bi bi-envelope text-blue-950"></i>
+            </p>
+            <p class="font-semibold pb-2 text-lg">Email Us</p>
+            <p class="text-sm sm:text-base">Support@cadixxexpress.com</p>
+            <p class="text-sm text-gray-600 mt-1">
+              We respond within 24 hours.
+            </p>
+          </div>
+
+          <div class="max-w-xs scroll-reveal icon-pulse hover:transform hover:-translate-y-2 transition-all duration-300 p-6 rounded-lg hover:bg-gray-50">
+            <p class="text-4xl mb-3">
+              <i class="bi bi-clock text-blue-950"></i>
+            </p>
+            <p class="font-semibold pb-2 text-lg">Operating Hours</p>
+            <p class="text-sm sm:text-base">
+              Mon - Fri: 9 AM - 6 PM EST
+            </p>
+            <p class="text-sm text-gray-600 mt-1">
+              Excluding public holidays.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="bg-gray-50 py-20">
+        <div class="max-w-3xl mx-auto px-4">
+          <!-- Frequently Asked questions -->
+          <div class="text-center mb-12 scroll-reveal">
+            <h2 class="text-3xl font-bold text-gray-900">
+              Frequently Asked Questions
+            </h2>
+            <p class="mt-3 text-gray-600">
+              Find quick answers to common questions about our services,
+              tracking, and more.
+            </p>
+          </div>
+
+          <!-- FAQ Card -->
+          <div class="bg-white rounded-xl shadow-lg border border-gray-100 divide-y scroll-reveal">
+            <!-- Item 1 -->
+            <details class="group p-6 hover:bg-gray-50 transition-colors duration-300">
+              <summary class="flex cursor-pointer items-center justify-between text-gray-900 font-medium list-none">
+                How do I track my shipment?
+                <span class="transition-transform duration-300 group-open:rotate-180 text-blue-950">
+                  ▼
+                </span>
+              </summary>
+              <p class="mt-4 text-gray-600">
+                You can track your shipment using the tracking number provided
+                in your confirmation email.
+              </p>
+            </details>
+
+            <!-- Item 2 -->
+            <details class="group p-6 hover:bg-gray-50 transition-colors duration-300">
+              <summary class="flex cursor-pointer items-center justify-between text-gray-900 font-medium list-none">
+                What information do I need to get a quote?
+                <span class="transition-transform duration-300 group-open:rotate-180 text-blue-950">
+                  ▼
+                </span>
+              </summary>
+              <p class="mt-4 text-gray-600">
+                To get a quote, provide the pickup location, delivery address,
+                package weight, and dimensions.
+              </p>
+            </details>
+
+            <!-- Item 3 -->
+            <details class="group p-6 hover:bg-gray-50 transition-colors duration-300">
+              <summary class="flex cursor-pointer items-center justify-between text-gray-900 font-medium list-none">
+                What are your operating hours for customer support?
+                <span class="transition-transform duration-300 group-open:rotate-180 text-blue-950">
+                  ▼
+                </span>
+              </summary>
+              <p class="mt-4 text-gray-600">
+                Our customer support team is available Monday to Friday, 9:00 AM
+                – 6:00 PM.
+              </p>
+            </details>
+
+            <!-- Item 4 -->
+            <details class="group p-6 hover:bg-gray-50 transition-colors duration-300">
+              <summary class="flex cursor-pointer items-center justify-between text-gray-900 font-medium list-none">
+                Can I change my delivery address after shipment?
+                <span class="transition-transform duration-300 group-open:rotate-180 text-blue-950">
+                  ▼
+                </span>
+              </summary>
+              <p class="mt-4 text-gray-600">
+                Address changes are possible before dispatch. Contact support as
+                soon as possible.
+              </p>
+            </details>
+
+            <!-- Item 5 -->
+            <details class="group p-6 hover:bg-gray-50 transition-colors duration-300">
+              <summary class="flex cursor-pointer items-center justify-between text-gray-900 font-medium list-none">
+                What should I do if my package is delayed or lost?
+                <span class="transition-transform duration-300 group-open:rotate-180 text-blue-950">
+                  ▼
+                </span>
+              </summary>
+              <p class="mt-4 text-gray-600">
+                Please contact our support team with your tracking number so we
+                can assist immediately.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-gray-900 text-white mt-12 scroll-reveal">
+        <div class="px-4 md:px-10 lg:px-20 py-10 md:py-12">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- Company Info -->
+            <div class="scroll-reveal">
+              <h3 class="font-bold text-lg mb-4">Cadixx Express</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Your trusted partner in global logistics solutions. Delivering excellence across air, land, and sea.
+              </p>
+              <div class="flex gap-4">
+                <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-125">
+                  <i class="bi bi-facebook text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-125">
+                  <i class="bi bi-twitter text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-125">
+                  <i class="bi bi-linkedin text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-125">
+                  <i class="bi bi-instagram text-2xl"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="scroll-reveal">
+              <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+              <ul class="space-y-2 text-gray-400 text-sm">
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> About Us</a></li>
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Our Services</a></li>
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Tracking</a></li>
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Get Quote</a></li>
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Careers</a></li>
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+              </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="scroll-reveal">
+              <h3 class="font-bold text-lg mb-4">Our Services</h3>
+              <ul class="space-y-2 text-gray-400 text-sm">
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Air Freight</a></li>
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Road Transport</a></li>
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Warehousing</a></li>
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Customs Brokerage</a></li>
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Supply Chain</a></li>
+                <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> FMCG Promotion</a></li>
+              </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="scroll-reveal">
+              <h3 class="font-bold text-lg mb-4">Contact Us</h3>
+              <ul class="space-y-3 text-gray-400 text-sm">
+                <li class="flex items-center gap-2 hover:text-white transition-all duration-300">
+                  <i class="bi bi-telephone text-lg"></i>
+                  <span>+234 812 905 9456</span>
+                </li>
+                <li class="flex items-center gap-2 hover:text-white transition-all duration-300">
+                  <i class="bi bi-envelope text-lg"></i>
+                  <span>CADIXXEXPRESS@gmail.com</span>
+                </li>
+                <li class="flex items-center gap-2 hover:text-white transition-all duration-300">
+                  <i class="bi bi-clock text-lg"></i>
+                  <span>Mon - Fri: 8:00 AM - 6:00 PM</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bottom Footer -->
+          <div class="border-t border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+            <p>&copy; 2025 Cadixx Express. All rights reserved.</p>
+            <div class="flex gap-6">
+              <a href="#" class="hover:text-white transition-all duration-300">Privacy Policy</a>
+              <a href="#" class="hover:text-white transition-all duration-300">Terms of Service</a>
+              <a href="#" class="hover:text-white transition-all duration-300">Cookie Policy</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      // Mobile Menu Toggle
+      const menuBtn = document.getElementById('menuBtn');
+      const navLinks = document.getElementById('navLinks');
+
+      menuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('hidden');
+      });
+
+      // Scroll Reveal Animation
+      const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+
+      const elementInView = (el, offset = 100) => {
+        const elementTop = el.getBoundingClientRect().top;
+        return (
+          elementTop <= 
+          (window.innerHeight || document.documentElement.clientHeight) - offset
+        );
+      };
+
+      const displayScrollElement = (element) => {
+        element.classList.add('active');
+      };
+
+      const handleScrollAnimation = () => {
+        scrollRevealElements.forEach((el) => {
+          if (elementInView(el, 100)) {
+            displayScrollElement(el);
+          }
+        });
+      };
+
+      window.addEventListener('scroll', handleScrollAnimation);
+      handleScrollAnimation(); // Initial check on page load
+    </script>
+  </body>
+</html>

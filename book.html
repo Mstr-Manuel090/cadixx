@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadixx Express – Shipment Details</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    
+    <style>
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      
+      @keyframes progressFill {
+        from { width: 0%; }
+        to { width: 100%; }
+      }
+      
+      .fade-in {
+        animation: fadeIn 0.6s ease-out;
+      }
+      
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+        opacity: 0;
+      }
+      
+      .fade-in-down {
+        animation: fadeInDown 0.6s ease-out forwards;
+        opacity: 0;
+      }
+      
+      .fade-in-left {
+        animation: fadeInLeft 0.6s ease-out forwards;
+        opacity: 0;
+      }
+      
+      .fade-in-right {
+        animation: fadeInRight 0.6s ease-out forwards;
+        opacity: 0;
+      }
+      
+      .slide-in {
+        animation: slideIn 0.8s ease-out forwards;
+        opacity: 0;
+      }
+      
+      .delay-100 { animation-delay: 0.1s; }
+      .delay-200 { animation-delay: 0.2s; }
+      .delay-300 { animation-delay: 0.3s; }
+      .delay-400 { animation-delay: 0.4s; }
+      .delay-500 { animation-delay: 0.5s; }
+      .delay-600 { animation-delay: 0.6s; }
+      .delay-700 { animation-delay: 0.7s; }
+      .delay-800 { animation-delay: 0.8s; }
+      
+      .step-active {
+        animation: pulse 2s ease-in-out infinite;
+      }
+      
+      .progress-line {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .progress-line::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: #1E3A8A;
+        animation: progressFill 0.8s ease-out forwards;
+      }
+      
+      input:focus {
+        transform: scale(1.02);
+        transition: transform 0.2s ease;
+      }
+      
+      button:active {
+        transform: scale(0.95);
+      }
+      
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+      }
+      
+      .scroll-reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-700 px-10 font-sans">
+    <!-- Header -->
+    <header class="top-0 z-10 sticky bg-amber-50">
+      <nav class="rounded-lg md:p-6 hover:shadow-gray-400 w-full shadow-lg bg-white text-gray-900 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0 md-px-4 md:py-2.5 fade-in">
+        <!-- Logo -->
+        <div class="flex justify-center items-center h-30 w-40 md:w-52 fade-in-left delay-100">
+          <img
+            src="./images/logo.jpg"
+            alt="Cadixx Express Logo"
+          />
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="md:hidden absolute right-4 top-6 text-2xl fade-in-right delay-200 hover:scale-110 transition-transform">
+          <i class="bi bi-list"></i>
+        </button>
+        
+        <!-- Navigation Links -->
+        <div id="navLinks" class="hidden md:flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4 items-center w-full md:w-auto">
+          <a href="./index.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-200 tracking-widest transition-all duration-300">
+            <i class="bi bi-house-door"></i> Home</a>
+          <a href="./logistics.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-300 tracking-widest transition-all duration-300">
+            <i class="bi bi-truck"></i> Services</a>
+          <a href="./book.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-400 tracking-widest transition-all duration-300">
+            <i class="bi bi-journal-text"></i> Book & Quote</a>
+          <a href="./quote.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-500 tracking-widest transition-all duration-300">
+            <i class="bi bi-envelope-check"></i> Track & Quote</a>
+        </div>
+        
+        <!-- CTA Button -->
+        <div class="w-full md:w-auto fade-in-right delay-600 flex gap-2">
+          <button id="loginBtn" class="bg-white border-2 border-blue-950 text-blue-950 rounded-lg py-2 px-4 w-full md:w-auto hover:bg-blue-50 transition-all duration-300 hover:scale-105">Login</button>
+          <button id="signupBtn" class="bg-blue-950 rounded-lg py-2 px-4 text-white w-full md:w-auto hover:bg-blue-900 transition-all duration-300 hover:scale-105">Sign Up</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Steps -->
+    <div class="flex items-center justify-center gap-6 mt-10 fade-in-down delay-300">
+      <!-- Step 1 -->
+      <div class="flex items-center flex-col slide-in delay-400">
+        <div class="w-8 h-8 rounded-full bg-blue-950 text-white flex items-center justify-center font-semibold step-active">
+          1
+        </div>
+        <span class="ml-2 text-sm font-medium text-blue-950">
+          Shipment Details
+        </span>
+      </div>
+
+      <!-- Line -->
+      <div class="w-16 h-0.5 bg-blue-950 progress-line"></div>
+
+      <!-- Step 2 -->
+      <div class="flex items-center flex-col slide-in delay-500">
+        <div class="w-8 h-8 rounded-full border-2 border-gray-300 text-gray-500 flex items-center justify-center font-semibold transition-all duration-300 hover:scale-110">
+          2
+        </div>
+        <span class="ml-2 text-sm text-gray-500"> Service Type </span>
+      </div>
+
+      <!-- Line -->
+      <div class="w-16 h-0.5 bg-gray-300"></div>
+
+      <!-- Step 3 -->
+      <div class="flex items-center flex-col slide-in delay-600">
+        <div class="w-8 h-8 rounded-full border-2 border-gray-300 text-gray-500 flex items-center justify-center font-semibold transition-all duration-300 hover:scale-110">
+          3
+        </div>
+        <span class="ml-2 text-sm text-gray-500"> Pickup & Delivery </span>
+      </div>
+
+      <!-- Line -->
+      <div class="w-16 h-0.5 bg-gray-300"></div>
+
+      <!-- Step 4 -->
+      <div class="flex items-center flex-col slide-in delay-700">
+        <div class="w-8 h-8 rounded-full border-2 border-gray-300 text-gray-500 flex items-center justify-center font-semibold transition-all duration-300 hover:scale-110">
+          4
+        </div>
+        <span class="ml-2 text-sm text-gray-500"> Review & Submit </span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Form -->
+      <div class="lg:col-span-2 bg-white p-8 rounded border scroll-reveal shadow-lg hover:shadow-xl transition-shadow duration-300">
+        <h2 class="text-xl font-semibold text-gray-800">Shipment Details</h2>
+        <p class="text-sm text-gray-500 mb-6">Tell us about your shipment.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="scroll-reveal">
+            <label class="text-sm font-medium">Origin (City, Country)</label>
+            <input
+              type="text"
+              value="Aba, Abia State"
+              class="w-full mt-1 border rounded px-3 py-2 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+            />
+          </div>
+          <div class="scroll-reveal">
+            <label class="text-sm font-medium">Destination (City, Country)</label>
+            <input
+              type="text"
+              value="Accra, Ghana"
+              class="w-full mt-1 border rounded px-3 py-2 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+            />
+          </div>
+
+          <div class="scroll-reveal">
+            <label class="text-sm font-medium">Package Type</label>
+            <input
+              type="text"
+              value="Medical Equipment"
+              class="w-full mt-1 border rounded px-3 py-2 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+            />
+          </div>
+          <div class="scroll-reveal">
+            <label class="text-sm font-medium">Total Weight (kg)</label>
+            <input
+              type="text"
+              value="750"
+              class="w-full mt-1 border rounded px-3 py-2 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+            />
+          </div>
+
+          <div class="md:col-span-2 scroll-reveal">
+            <label class="text-sm font-medium">Dimensions (L × W × H in cm)</label>
+            <div class="flex gap-4 mt-1">
+              <input
+                type="text"
+                value="200"
+                placeholder="Length"
+                class="w-full border rounded px-3 py-2 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+              />
+              <input
+                type="text"
+                value="100"
+                placeholder="Width"
+                class="w-full border rounded px-3 py-2 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+              />
+              <input
+                type="text"
+                value="150"
+                placeholder="Height"
+                class="w-full border rounded px-3 py-2 transition-all duration-300 focus:ring-2 focus:ring-blue-950 focus:border-blue-950 focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex justify-end scroll-reveal">
+          <button class="bg-blue-950 text-white px-6 py-2 rounded transition-all duration-300 hover:bg-blue-900 hover:shadow-lg hover:scale-105 active:scale-95">
+            Next Step <i class="bi bi-arrow-right ml-2"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <aside class="bg-gray-100 p-6 rounded border scroll-reveal shadow-lg hover:shadow-xl transition-all duration-300">
+        <h3 class="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+          <i class="bi bi-clipboard-check text-blue-950"></i>
+          Your Shipment Summary
+        </h3>
+
+        <div class="bg-white rounded border p-4 text-sm space-y-4 hover:shadow-md transition-shadow duration-300">
+          <div>
+            <p class="font-semibold mb-2 text-blue-950">Shipment Details</p>
+            <div class="flex justify-between hover:bg-gray-50 p-1 rounded transition-colors">
+              <span class="text-gray-500">Origin:</span>
+              <span class="font-medium">Aba, Abia State</span>
+            </div>
+            <div class="flex justify-between hover:bg-gray-50 p-1 rounded transition-colors">
+              <span class="text-gray-500">Destination:</span>
+              <span class="font-medium">Accra, Ghana</span>
+            </div>
+            <div class="flex justify-between hover:bg-gray-50 p-1 rounded transition-colors">
+              <span class="text-gray-500">Package Type:</span>
+              <span class="font-medium">Medical Equipment</span>
+            </div>
+            <div class="flex justify-between hover:bg-gray-50 p-1 rounded transition-colors">
+              <span class="text-gray-500">Weight:</span>
+              <span class="font-medium">750 kg</span>
+            </div>
+            <div class="flex justify-between hover:bg-gray-50 p-1 rounded transition-colors">
+              <span class="text-gray-500">Dimensions (L×W×H):</span>
+              <span class="font-medium">200×100×150 cm</span>
+            </div>
+          </div>
+
+          <div class="border-t pt-3">
+            <p class="font-semibold mb-2 text-blue-950">Service & Preferences</p>
+            <div class="flex justify-between hover:bg-gray-50 p-1 rounded transition-colors">
+              <span class="text-gray-500">Service Type:</span>
+              <span class="font-medium">Air Freight</span>
+            </div>
+            <div class="flex justify-between hover:bg-gray-50 p-1 rounded transition-colors">
+              <span class="text-gray-500">Pickup Date:</span>
+              <span class="font-medium">2025-08-10</span>
+            </div>
+            <div class="flex justify-between hover:bg-gray-50 p-1 rounded transition-colors">
+              <span class="text-gray-500">Delivery Date:</span>
+              <span class="font-medium">2025-08-15</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between bg-blue-50 p-3 rounded hover:bg-blue-100 transition-colors">
+          <span class="font-semibold">Estimated Total:</span>
+          <span class="text-blue-950 font-bold text-xl">₦1,450,000</span>
+        </div>
+
+        <button class="w-full mt-4 bg-blue-950 text-white py-2 rounded text-sm transition-all duration-300 hover:bg-blue-900 hover:shadow-lg hover:scale-105 active:scale-95">
+          Proceed <i class="bi bi-arrow-right ml-2"></i>
+        </button>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 bg-blue-950 text-white border-t px-5 scroll-reveal">
+      <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+        <div class="scroll-reveal">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="font-semibold"><h2 class="font-bold text-lg">Cadixx Express</h2></span>
+          </div>
+          <p class="text-gray-300">
+            Your trusted partner in global logistics and supply chain solutions.
+          </p>
+          <div class="flex gap-4 mt-4 text-lg">
+            <i class="bi bi-facebook hover:text-blue-400 transition-all duration-300 cursor-pointer hover:scale-125"></i>
+            <i class="bi bi-twitter hover:text-blue-400 transition-all duration-300 cursor-pointer hover:scale-125"></i>
+            <i class="bi bi-linkedin hover:text-blue-400 transition-all duration-300 cursor-pointer hover:scale-125"></i>
+            <i class="bi bi-instagram hover:text-pink-400 transition-all duration-300 cursor-pointer hover:scale-125"></i>
+          </div>
+        </div>
+
+        <div class="scroll-reveal">
+          <p class="font-semibold mb-3">Quick Links</p>
+          <ul class="space-y-2">
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ About Us</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Our Services</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Tracking</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Get Quote</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Customs Clearance</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Last‑Mile Delivery</li>
+          </ul>
+        </div>
+
+        <div class="scroll-reveal">
+          <p class="font-semibold mb-3">Company</p>
+          <ul class="space-y-2">
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ About Us</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Careers</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Partners</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Testimonials</li>
+          </ul>
+        </div>
+
+        <div class="scroll-reveal">
+          <p class="font-semibold mb-3">Support</p>
+          <ul class="space-y-2">
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ FAQ</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Contact Us</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Privacy Policy</li>
+            <li class="hover:text-gray-400 transition-all hover:translate-x-1 cursor-pointer">→ Terms of Service</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-gray-400 py-4 border-t">
+        © 2025 Cadixx Express. All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Menu Toggle
+      const menuBtn = document.getElementById('menuBtn');
+      const navLinks = document.getElementById('navLinks');
+
+      menuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('hidden');
+      });
+
+      // Scroll Reveal Animation
+      const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+
+      const elementInView = (el, offset = 100) => {
+        const elementTop = el.getBoundingClientRect().top;
+        return (
+          elementTop <= 
+          (window.innerHeight || document.documentElement.clientHeight) - offset
+        );
+      };
+
+      const displayScrollElement = (element) => {
+        element.classList.add('active');
+      };
+
+      const handleScrollAnimation = () => {
+        scrollRevealElements.forEach((el) => {
+          if (elementInView(el, 100)) {
+            displayScrollElement(el);
+          }
+        });
+      };
+
+      window.addEventListener('scroll', handleScrollAnimation);
+      handleScrollAnimation(); // Initial check on page load
+    </script>
+  </body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadixx Express</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E88E5',
+            dark: '#0F172A',
+            muted: '#64748B',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    
+    .fade-in-left {
+      animation: fadeInLeft 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    
+    .fade-in-right {
+      animation: fadeInRight 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    
+    .slide-in {
+      animation: slideIn 0.8s ease-out;
+    }
+    
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+    
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+    
+    .scroll-reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .hover-float:hover {
+      animation: bounce 0.6s ease-in-out;
+    }
+    
+    .slide {
+      transition: opacity 1s ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+<!-- ================= NAVBAR ================= -->
+ <header class="top-0 z-10 sticky bg-amber-50 ">
+    <nav class="rounded-lg p-4 md:p-6 hover:shadow-gray-400 shadow-lg bg-white text-gray-900 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0 md:px-5 md:py-2.5 fade-in">
+      <!-- Logo -->
+      <div class="flex justify-center items-center h-30 w-40 md:w-52 fade-in-left delay-100">
+        <img
+          src="./images/logo.jpg"
+          alt="Cadixx Express Logo"
+        />
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden absolute right-4 top-6 text-2xl fade-in-right delay-200">
+        <i class="bi bi-list"></i>
+      </button>
+      
+      <!-- Navigation Links -->
+      <div id="navLinks" class="hidden md:flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4 items-center w-full md:w-auto">
+        <a href="./index.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-200 tracking-widest transition-all duration-300">
+          <i class="bi bi-house-door"></i> Home</a>
+        <a href="./logistics.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-300 tracking-widest transition-all duration-300">
+          <i class="bi bi-truck"></i> Services</a>
+        <a href="./book.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-400 tracking-widest transition-all duration-300">
+          <i class="bi bi-journal-text"></i> Book & Quote</a>
+        <a href="./quote.html" class="hover:bg-gray-300 rounded-md py-2 px-3 w-full md:w-auto text-center fade-in-up delay-500 tracking-widest transition-all duration-300">
+          <i class="bi bi-envelope-check"></i> Track & Quote</a>
+      </div>
+      
+      <!-- CTA Button -->
+      <div class="w-full md:w-auto fade-in-right delay-600 flex gap-2">
+        <button id="loginBtn" class="bg-white border-2 border-blue-950 text-blue-950 rounded-lg py-2 px-4 w-full md:w-auto hover:bg-blue-50 transition-all duration-300 hover:scale-105">Login</button>
+        <button id="signupBtn" class="bg-blue-950 rounded-lg py-2 px-4 text-white w-full md:w-auto hover:bg-blue-900 transition-all duration-300 hover:scale-105">Sign Up</button>
+      </div>
+    </nav>
+  </header>
+
+
+<!-- ================= HERO / CAROUSEL ================= -->
+<section class="relative h-[85vh] overflow-hidden">
+  <div id="carousel" class="absolute inset-0">
+
+    <!-- Slide 1 -->
+    <div class="slide active bg-cover bg-center h-full w-full absolute"
+         style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d');">
+      <div class="h-full bg-black/50 flex items-center">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center text-white">
+          <div class="slide-in">
+            <h1 class="text-5xl md:text-5xl font-bold mb-4">Cadixx Express</h1>
+            <p class="text-2xl text-gray-200">
+              Your trusted partner for seamless global logistics and supply chain solutions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide bg-cover bg-center h-full w-full absolute opacity-0"
+         style="background-image:url('./images/bdimg.jpg'); width: 100%; height: 100vh;">
+      <div class="h-full bg-black/50 flex items-center">
+        <div class="max-w-7xl mx-auto px-6 text-white">
+          <h1 class="text-4xl md:text-5xl font-bold mb-4">
+            Speed. Precision. Reliability.
+          </h1>
+          <p class="text-lg text-gray-200 max-w-xl">
+            From air freight to last-mile delivery, we move your business forward.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12 scroll-reveal">
+      Our Comprehensive Logistics Services
+    </h2>
+
+   <section>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 px-4 md:px-10 lg:px-20 py-6 md:py-10">
+        
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 scroll-reveal hover-float">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-blue-100 p-2 rounded-lg transition-all duration-300 hover:rotate-12">
+              <i class="bi bi-airplane text-blue-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Air Freight</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Fast and reliable air freight solutions for urgent shipments worldwide.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 scroll-reveal hover-float">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-green-100 p-2 rounded-lg transition-all duration-300 hover:rotate-12">
+              <i class="bi bi-truck text-green-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Road Transport</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Efficient road transport solutions for domestic and cross-border deliveries.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 scroll-reveal hover-float">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-orange-100 p-2 rounded-lg transition-all duration-300 hover:rotate-12">
+              <i class="bi bi-box-seam text-orange-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Warehousing</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Secure and scalable warehousing options to manage your inventory effectively.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 scroll-reveal hover-float">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-purple-100 p-2 rounded-lg transition-all duration-300 hover:rotate-12">
+              <i class="bi bi-file-earmark-text text-purple-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Customs Brokerage</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Expert customs brokerage services to ensure smooth clearance of your goods.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 scroll-reveal hover-float">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-red-100 p-2 rounded-lg transition-all duration-300 hover:rotate-12">
+              <i class="bi bi-diagram-3 text-red-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Supply Chain Management</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Comprehensive supply chain solutions to optimize your logistics operations.
+          </p>
+        </div>
+
+        <div class="rounded-lg p-6 hover:shadow-gray-300 shadow-lg bg-white transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 scroll-reveal hover-float">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="bg-yellow-100 p-2 rounded-lg transition-all duration-300 hover:rotate-12">
+              <i class="bi bi-cart-check text-yellow-600 text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg md:text-xl">Promotion of FMCG goods</h3>
+          </div>
+          <p class="text-sm md:text-base text-gray-700">
+            Enabling upcoming FMCG manufacturers gain a spot in the consumer market.
+          </p>
+        </div>
+      </div>
+    </section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="bg-white py-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12 scroll-reveal">What Our Clients Say</h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-gray-50 p-6 rounded-xl scroll-reveal hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+        <p class="text-sm text-muted mb-4">
+          "Cadixx Express has revolutionized our supply chain."
+        </p>
+        <p class="font-semibold text-sm">Eleanor Vance</p>
+        <span class="text-xs text-muted">Vance Tech Solutions</span>
+      </div>
+
+      <div class="bg-gray-50 p-6 rounded-xl scroll-reveal hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+        <p class="text-sm text-muted mb-4">
+          "Cost-effective, secure, and incredibly efficient."
+        </p>
+        <p class="font-semibold text-sm">Marcus Thorne</p>
+        <span class="text-xs text-muted">Thorne Global Imports</span>
+      </div>
+
+      <div class="bg-gray-50 p-6 rounded-xl scroll-reveal hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+        <p class="text-sm text-muted mb-4">
+          "For time-sensitive shipments, they're unmatched."
+        </p>
+        <p class="font-semibold text-sm">Sophia Chen</p>
+        <span class="text-xs text-muted">Chen Innovations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-900 text-white mt-12 scroll-reveal">
+  <div class="px-4 md:px-10 lg:px-20 py-10 md:py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      
+      <!-- Company Info -->
+      <div class="scroll-reveal">
+        <h3 class="font-bold text-lg mb-4">Cadixx Express</h3>
+        <p class="text-gray-400 text-sm mb-4">
+          Your trusted partner in global logistics solutions. Delivering excellence across air, land, and sea.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-125">
+            <i class="bi bi-facebook text-2xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-125">
+            <i class="bi bi-twitter text-2xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-125">
+            <i class="bi bi-linkedin text-2xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-125">
+            <i class="bi bi-instagram text-2xl"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="scroll-reveal">
+        <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> About Us</a></li>
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Our Services</a></li>
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Tracking</a></li>
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Get Quote</a></li>
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Careers</a></li>
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="scroll-reveal">
+        <h3 class="font-bold text-lg mb-4">Our Services</h3>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Air Freight</a></li>
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Road Transport</a></li>
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Warehousing</a></li>
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Customs Brokerage</a></li>
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> Supply Chain</a></li>
+          <li><a href="#" class="hover:text-white transition-all duration-300 hover:translate-x-1 inline-block"><i class="bi bi-chevron-right"></i> FMCG Promotion</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="scroll-reveal">
+        <h3 class="font-bold text-lg mb-4">Contact Us</h3>
+        <ul class="space-y-3 text-gray-400 text-sm">
+          <li class="flex items-center gap-2 hover:text-white transition-all duration-300">
+            <i class="bi bi-telephone text-lg"></i>
+            <span>+234 812 905 9456</span>
+          </li>
+          <li class="flex items-center gap-2 hover:text-white transition-all duration-300">
+            <i class="bi bi-envelope text-lg"></i>
+            <span>CADIXXEXPRESS@gmail.com</span>
+          </li>
+          <li class="flex items-center gap-2 hover:text-white transition-all duration-300">
+            <i class="bi bi-clock text-lg"></i>
+            <span>Mon - Fri: 8:00 AM - 6:00 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="border-t border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+      <p>&copy; 2025 Cadixx Express. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white transition-all duration-300">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-all duration-300">Terms of Service</a>
+        <a href="#" class="hover:text-white transition-all duration-300">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script>
+  // Carousel
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  setInterval(() => {
+    slides[current].classList.add('opacity-0');
+    slides[current].classList.remove('active');
+
+    current = (current + 1) % slides.length;
+
+    slides[current].classList.remove('opacity-0');
+    slides[current].classList.add('active');
+  }, 6000);
+
+  // Scroll Reveal Animation
+  const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+
+  const elementInView = (el, offset = 100) => {
+    const elementTop = el.getBoundingClientRect().top;
+    return (
+      elementTop <= 
+      (window.innerHeight || document.documentElement.clientHeight) - offset
+    );
+  };
+
+  const displayScrollElement = (element) => {
+    element.classList.add('active');
+  };
+
+  const handleScrollAnimation = () => {
+    scrollRevealElements.forEach((el) => {
+      if (elementInView(el, 100)) {
+        displayScrollElement(el);
+      }
+    });
+  };
+
+  window.addEventListener('scroll', handleScrollAnimation);
+  handleScrollAnimation(); // Initial check on page load
+
+  // Mobile Menu Toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('hidden');
+  });
+</script>
+
+</body>
+</html>
